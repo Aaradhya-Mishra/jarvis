@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jarvis for Windows</title>
+<meta name="claude:search" content="Download page for Jarvis, a free voice and chat assistant for Windows that runs on your own PC. Visitors read what it does, see screenshots of its dark 3D interface, learn how the two-minute setup with free API keys works, and download the installer. Dark, glowing cyan product landing page with features, privacy, requirements and FAQ." />
+<meta name="description" content="Jarvis is a free voice and chat assistant for Windows that runs on your PC: research, files, apps, a browser agent, tasks, reminders and screen help, with your approval before anything risky." />
+<link rel="icon" href="img/icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* VOICE: calm, confident product page; plain words, no hype, honest about what's tested.
+   IDEA: the page behaves like the Jarvis HUD itself: glass panels floating in a dark night field around a glowing core.
+   PICTURE: the real HUD screenshot, framed as a laptop screen with a cyan core glow behind it.
+   COLOUR and TYPE: night #04070c field, glass panels, cyan #3fd4ff accent, mint for "tested"; Outfit titles + Plus Jakarta Sans text (the HUD's own fonts).
+   LAYOUT: nav, hero (copy + download, then the HUD wide), features, models strip, quick popup, setup steps, privacy, requirements, FAQ, footer. */
+:root{color-scheme:dark;--bg:#04070c;--bg2:#070d16;--panel:rgba(14,22,34,.72);--line:rgba(170,205,255,.1);--line2:rgba(170,205,255,.2);
+--ink:#e6edf6;--mut:#93a1b4;--faint:#5c6a80;--acc:#3fd4ff;--acc-rgb:63,212,255;--ok:#3ee8a0;--warn:#ffb03f}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}img{display:block;max-width:100%}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,58px);letter-spacing:-.01em}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px;line-height:1.25}
+p{margin:0}.mut{color:var(--mut)}.small{font-size:14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(16px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(4,7,12,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 17px Outfit;letter-spacing:.16em}
+.logo img{width:30px;height:30px}
+nav .links{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap}
+nav .links a{color:var(--mut);text-decoration:none;font-size:15px}nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:15.5px}
+.btn.pri{background:var(--acc);color:#03121a;box-shadow:0 0 0 0 rgba(var(--acc-rgb),.5),0 10px 30px rgba(var(--acc-rgb),.25)}
+.btn.pri:hover{filter:brightness(1.08)}.btn.sec{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line2)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+nav .btn{min-height:38px;padding:0 16px;font-size:14px}
+.hero{position:relative;padding-top:clamp(44px,7vw,88px);background:radial-gradient(ellipse 70% 55% at 50% 88%,rgba(var(--acc-rgb),.2),transparent 70%),radial-gradient(ellipse at 50% -20%,rgba(var(--acc-rgb),.1),transparent 60%)}
+.hero .copy{max-width:760px;margin:0 auto;text-align:center}
+.hero .copy p.lead{font-size:clamp(17px,1.8vw,19.5px);color:var(--mut);margin:18px auto 28px;max-width:62ch}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.meta{margin-top:14px;font-size:13.5px;color:var(--faint)}
+.screen{margin:clamp(36px,5vw,60px) auto 0;max-width:1080px;border-radius:18px;padding:10px;background:linear-gradient(180deg,rgba(170,205,255,.16),rgba(170,205,255,.04));box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 90px rgba(var(--acc-rgb),.16)}
+.screen img{border-radius:10px;width:100%;aspect-ratio:1275/577;object-fit:cover}
+.note{display:none;margin:18px auto 0;max-width:640px;padding:10px 14px;border-radius:12px;background:rgba(255,176,63,.1);color:#ffd59a;font-size:14px;text-align:center}
+.head{max-width:700px;margin-bottom:34px}.head p{margin-top:12px;color:var(--mut);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.f{padding:22px}.f .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--acc-rgb),.12);color:var(--acc);margin-bottom:14px}
+.f .ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.f p{color:var(--mut);font-size:15px;margin-top:8px}
+.models{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.models figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0b1119}
+.models img{aspect-ratio:1;object-fit:cover;width:100%}.models figcaption{padding:10px 14px;font-weight:600;font-size:14.5px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.split img{border-radius:16px;border:1px solid var(--line2);box-shadow:0 24px 70px rgba(0,0,0,.5)}
+ul.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+ul.ticks li{padding-left:28px;position:relative;color:var(--mut)}ul.ticks li b{color:var(--ink);font-weight:600}
+ul.ticks li::before{content:'';position:absolute;left:4px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.steps{display:grid;gap:12px;margin-top:22px}
+.step{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:16px 18px}
+.step .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--acc-rgb),.14);color:var(--acc);font:600 15px Outfit}
+.step p{color:var(--mut);font-size:15px;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:500;font-size:13.5px}
+td:first-child{font-weight:600;white-space:nowrap}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.pill.ok{background:rgba(62,232,160,.12);color:var(--ok)}.pill.part{background:rgba(255,176,63,.12);color:var(--warn)}
+.priv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.priv .glass{padding:22px}.priv p{color:var(--mut);font-size:15px;margin-top:8px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-weight:600;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';position:absolute;right:6px;top:12px;font:400 24px Outfit;color:var(--acc);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);padding:0 0 18px;max-width:75ch}
+.dl{text-align:center;background:radial-gradient(ellipse 60% 80% at 50% 100%,rgba(var(--acc-rgb),.16),transparent 70%)}
+.dl .cta{margin-top:26px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:rgba(255,255,255,.06);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,18px);color:var(--faint);font-size:14px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.alt{background:var(--bg2)}
+@media(max-width:900px){.split{grid-template-columns:1fr}.priv{grid-template-columns:1fr}.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav .links{display:none}nav .btn{margin-left:auto}.screen{padding:6px}
+ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:500}}
+@media(prefers-reduced-motion:no-preference){.btn.pri{animation:pulse 3.2s ease-in-out infinite}}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(var(--acc-rgb),0),0 10px 40px rgba(var(--acc-rgb),.4)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="img/icon.png" alt="" />JARVIS</a>
+  <div class="links"><a href="#features">Features</a><a href="#setup">Setup</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></div>
+  <a class="btn pri" href="#download">Download</a>
+</div></nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <h1>An assistant that does the work, on your own PC</h1>
+      <p class="lead">Talk or type to Jarvis and it researches the web with sources, writes and organises your files, opens apps, drives a browser window, keeps your tasks and reminders, and reads your screen when you ask. Free to use with free AI keys.</p>
+      <div class="cta">
+        <a class="btn pri dl-link" href="https://github.com/Aaradhya-Mishra/jarvis/releases/download/v0.7.0/JarvisSetup-0.7.0.exe">Download for Windows</a>
+        <a class="btn sec" href="#setup">How setup works</a>
+      </div>
+      <p class="meta">Version 0.7.0 · Windows 10 or 11, 64-bit · <span class="size">about 200 MB download</span> · No admin rights needed</p>
+      <p class="note" id="preview-note">This is a preview of the download page. The installer isn't hosted yet, so the download button doesn't work here.</p>
+    </div>
+    <div class="screen"><img src="img/hud.jpg" alt="The Jarvis interface: a glowing 3D core in the middle, a conversation panel on the right, and a Talk button at the bottom." /></div>
+  </div>
+</header>
+
+<section class="band" id="features"><div class="wrap">
+  <div class="head"><h2>Ask once. Jarvis takes it from there.</h2>
+  <p>Say "research the best laptops under ₹80,000 and save a comparison file", and Jarvis searches, reads the pages, writes the file with its sources, and tells you where it put it.</p></div>
+  <div class="grid">
+    <div class="glass f"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>Web research with sources</h3><p>Searches, reads the pages and answers with links you can check.</p></div>
+    <div class="glass f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><h3>Files and folders</h3><p>Creates notes, reports, CSVs and code; reads PDFs; moves and renames, with Undo.</p></div>
+    <div class="glass f"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div><h3>Apps and websites</h3><p>"Open VS Code", "open my Downloads folder", "open youtube.com".</p></div>
+    <div class="glass f"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Browser agent</h3><p>Navigates, reads, clicks and types in its own Edge window that you can watch. It never types passwords or card numbers.</p></div>
+    <div class="glass f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><h3>Tasks, notes, reminders</h3><p>Plans your day, breaks big goals into steps, and reminds you on time.</p></div>
+    <div class="glass f"><div class="ic"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></div><h3>Code assistant</h3><p>Explains a project, runs its tests and proposes fixes. Every command and edit waits for your OK.</p></div>
+    <div class="glass f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Automations</h3><p>Save a request as a shortcut and run it on a schedule, like a weekday morning briefing.</p></div>
+    <div class="glass f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg></div><h3>Voice and memory</h3><p>Hold Space to talk; replies can be read aloud in a British voice. It remembers preferences you share, and you can edit or delete them.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="head"><h2>Four living cores to choose from</h2><p>The 3D core reacts as Jarvis listens, thinks and speaks. Pick the one you like in the interface.</p></div>
+  <div class="models">
+    <figure><img src="img/m-core.jpg" alt="Core: an atom-like centre with glowing dashed rings" loading="lazy" /><figcaption>Core</figcaption></figure>
+    <figure><img src="img/m-globe.jpg" alt="Globe: a dotted holographic Earth with orbit lines" loading="lazy" /><figcaption>Globe</figcaption></figure>
+    <figure><img src="img/m-orb.jpg" alt="Orb: a sphere of points around a bright centre" loading="lazy" /><figcaption>Orb</figcaption></figure>
+    <figure><img src="img/m-galaxy.jpg" alt="Galaxy: a spiral of particles around a glowing core" loading="lazy" /><figcaption>Galaxy</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div>
+    <h2>Ask about your screen from any app</h2>
+    <p class="mut" style="margin-top:14px;font-size:17px">Press <code>Ctrl+Alt+J</code> anywhere. Jarvis takes a screenshot first, then a small window opens: ask "what does this error mean?" or just press Enter. The answer is formatted and read aloud.</p>
+    <ul class="ticks">
+      <li><b>Off until you switch it on</b> during setup or in Settings.</li>
+      <li><b>Only on request.</b> Background watching is a separate switch, off by default, with a visible amber light.</li>
+      <li><b>Only the latest screenshot is kept,</b> and you can delete it any time.</li>
+    </ul>
+  </div>
+  <img src="img/quick.jpg" alt="The Ctrl+Alt+J popup answering a question about a note on the screen, as a formatted list" loading="lazy" />
+</div></section>
+
+<section class="band alt" id="setup"><div class="wrap split">
+  <img src="img/setup.jpg" alt="The Jarvis setup page with boxes to paste a Groq key and a Tavily key, each with a Check button" loading="lazy" />
+  <div>
+    <h2>Set up in about two minutes</h2>
+    <div class="steps">
+      <div class="glass step"><span class="n">1</span><div><h3>Run the installer</h3><p>It installs for your Windows account only, so it needs no admin rights. Choose a desktop shortcut and starting with Windows if you like.</p></div></div>
+      <div class="glass step"><span class="n">2</span><div><h3>Paste your free keys</h3><p>Groq is required: sign in at <a href="https://console.groq.com/keys">console.groq.com/keys</a>, create a key, paste it. Tavily (web research) is recommended. Gemini and OpenRouter are optional backups. A Check button tests each key.</p></div></div>
+      <div class="glass step"><span class="n">3</span><div><h3>Choose permissions, take the tour</h3><p>Turn screen vision on or leave it off, then a short tour shows the four things worth knowing. Change anything later from Settings.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="privacy"><div class="wrap">
+  <div class="head"><h2>Runs on your PC. You stay in charge.</h2><p>There is no Jarvis account and no Jarvis server. The app runs locally and talks to the AI services you choose, with your own keys.</p></div>
+  <div class="priv">
+    <div class="glass"><h3>What stays on your PC</h3><p>Your keys, memories, tasks, notes, reminders, activity log and logs, all in your own Windows user folder.</p></div>
+    <div class="glass"><h3>What leaves it</h3><p>The messages you ask Jarvis to answer go to your chosen AI service (Groq, or Google or OpenRouter as backups). Searches go to Tavily. Screenshots go only when you ask about your screen.</p></div>
+    <div class="glass"><h3>Approval before anything risky</h3><p>Deleting, overwriting, running commands and submitting web forms show an Approve or Deny card first. Settings → Activity lists every action, with Undo.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="head"><h2>Requirements and what's tested</h2><p>Jarvis is an early release. Here is exactly what has been checked.</p></div>
+  <div class="glass" style="padding:6px 8px">
+  <table class="stack">
+    <thead><tr><th>Item</th><th>Details</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Windows</td><td>Windows 10 or 11, 64-bit. Jarvis brings its own Python, so nothing else to install.</td><td><span class="pill ok">Tested on Windows 11</span></td></tr>
+      <tr><td>Disk and memory</td><td>About 600 MB on disk. Installing takes about 3 minutes. 8 GB RAM recommended.</td><td><span class="pill ok">Measured</span></td></tr>
+      <tr><td>Internet</td><td>Needed for the AI models, web research and the 3D interface's libraries.</td><td><span class="pill ok">Required</span></td></tr>
+      <tr><td>Microsoft Edge</td><td>Comes with Windows. Used by the browser agent.</td><td><span class="pill ok">Tested</span></td></tr>
+      <tr><td>Google Chrome</td><td>Optional. Best for the HUD and its natural British voice. Edge works too.</td><td><span class="pill ok">Tested</span></td></tr>
+      <tr><td>Microphone</td><td>Optional, for talking to Jarvis.</td><td><span class="pill ok">Tested</span></td></tr>
+      <tr><td>Installer</td><td>Install, first-run setup, start, stop and uninstall.</td><td><span class="pill part">Tested on one PC so far</span></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap" style="max-width:860px">
+  <h2 style="margin-bottom:18px">Questions</h2>
+  <details><summary>Is it really free?</summary><p>Jarvis itself is free. It thinks with free AI plans: Groq's free tier, plus optional free tiers from Google Gemini, OpenRouter and Tavily. Free plans have per-minute limits; when one is busy, Jarvis waits briefly or switches to another free model. It never switches to a paid model on its own.</p></details>
+  <details><summary>Why do I need my own keys?</summary><p>So that your conversations go straight from your PC to the AI service, under your own account, with no middleman. Each key takes about a minute to create and no card is needed.</p></details>
+  <details><summary>Windows says "Windows protected your PC". Is that normal?</summary><p>Yes, for new apps that aren't code-signed yet. Click "More info", then "Run anyway". Only download Jarvis from this page.</p></details>
+  <details><summary>Does Jarvis work offline?</summary><p>Not fully. The AI models are online services. The interface, your data and the built-in voice for the quick popup are on your PC.</p></details>
+  <details><summary>How do I start, stop or uninstall it?</summary><p>Use the Jarvis folder in the Start menu: Jarvis, Restart Jarvis, Stop Jarvis and Uninstall Jarvis. Uninstalling asks whether to keep your data for a later reinstall.</p></details>
+  <details><summary>Where are my data and logs?</summary><p>In <code>%APPDATA%\Jarvis</code>. If something goes wrong, open Settings → Setup &amp; keys → Show error log.</p></details>
+  <details><summary>Does it run on Mac or Linux?</summary><p>Not yet. This release is for Windows only.</p></details>
+</div></section>
+
+<section class="band dl" id="download"><div class="wrap">
+  <h2>Get Jarvis</h2>
+  <p class="mut" style="margin-top:12px">Version 0.7.0 for Windows 10 and 11 (64-bit).</p>
+  <div class="cta"><a class="btn pri dl-link" href="https://github.com/Aaradhya-Mishra/jarvis/releases/download/v0.7.0/JarvisSetup-0.7.0.exe">Download JarvisSetup-0.7.0.exe</a></div>
+  <p class="meta"><span class="size">about 200 MB download</span> · SHA-256 <code id="sha">178603013a0231649f303cc8b73b3e03275ef8675198050c3ce1816cadff9c76</code></p>
+</div></section>
+
+<footer><div class="wrap"><span>Jarvis 0.7.0 · Runs on your PC</span><span>Uses your own Groq, Gemini, OpenRouter and Tavily keys under their terms.</span></div></footer>
+
+<script>
+{
+  const h = location.hostname;
+  if (!h || /claude|anthropic|usercontent/.test(h) || location.protocol === 'file:') {
+    document.getElementById('preview-note').style.display = 'block';
+  }
+}
+</script>
+</body>
+</html>
