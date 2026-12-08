@@ -1,1 +1,1 @@
-{"version": "0.7.0", "download": "https://github.com/Aaradhya-Mishra/jarvis/releases/latest", "notes": "First public build."}
+{"version": "0.7.1", "download": "https://github.com/Aaradhya-Mishra/jarvis/releases/download/v0.7.1/JarvisSetup-0.7.1.exe", "sha256": "aa795d2e0c99ab00d47e3c64be219504283bd18eeeea653035c9c1dd9f40cfc4", "notes": "Automatic updates: Jarvis now tells you when a new version is out and installs it with one click."}
