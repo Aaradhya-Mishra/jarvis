@@ -11,7 +11,7 @@
 <meta property="og:description" content="A free voice and chat assistant that runs on your own PC." />
 <meta property="og:image" content="img/hud.jpg" />
 <link rel="icon" href="img/icon.png" />
-<script>{const r=document.documentElement;let t=null;try{t=localStorage.getItem('jv-theme')}catch(e){}r.dataset.theme=t||r.dataset.theme||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}</script>
+<script>{const r=document.documentElement;let t=null;try{t=localStorage.getItem('jv-theme')}catch(e){}r.dataset.theme=(t==='light'||t==='dark')?t:'dark'}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -466,7 +466,6 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sync = () => { const light = root.dataset.theme === 'light'; btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme'); btn.title = btn.getAttribute('aria-label'); meta.content = light ? '#eef3f8' : '#04070c'; };
   sync();
   btn.addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('jv-theme', root.dataset.theme); } catch (e) {} sync(); dispatchEvent(new Event('jv-theme')); });
-  matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', e => { let saved = null; try { saved = localStorage.getItem('jv-theme'); } catch (_) {} if (!saved) { root.dataset.theme = e.matches ? 'light' : 'dark'; sync(); dispatchEvent(new Event('jv-theme')); } });
   new MutationObserver(() => { sync(); dispatchEvent(new Event('jv-theme')); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
 
 /* Preview note: only off the real site */
