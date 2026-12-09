@@ -300,6 +300,18 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 .sticky-dl .btn{min-height:42px;padding:0 18px;font-size:14.5px;white-space:nowrap}
 @media(max-width:560px){.sticky-dl span{display:none}.sticky-dl{padding:8px;width:calc(100vw - 24px)}.sticky-dl .btn{width:100%}.nav-dl{padding:0 12px}.demo-bar{font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){.nav-dl{animation:none}.sticky-dl{transition:none}}
+/* website = preview, app = everything */
+.msg.lock{border:1px solid rgba(var(--acc-rgb),.45);background:rgba(var(--acc-rgb),.1)}
+.msg.lock a{display:inline-block;margin-top:8px;font-weight:600;color:var(--acc)}
+.talk.locked{opacity:.92}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.vs .glass{padding:24px 26px}.vs h3{margin:0 0 4px;font-size:19px}.vs .sub{color:var(--mut);margin:0 0 14px;font-size:14.5px}
+.vs ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}.vs li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.vs li i{flex:0 0 18px;height:18px;border-radius:50%;margin-top:2px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700}
+.vs .web li i{background:rgba(127,140,160,.18);color:var(--mut)}.vs .web li.no{color:var(--mut)}.vs .web li.no i{background:transparent;border:1px solid var(--line2)}
+.vs .appc{border-color:rgba(var(--acc-rgb),.5);box-shadow:0 0 0 1px rgba(var(--acc-rgb),.25),0 18px 50px rgba(var(--acc-rgb),.12)}
+.vs .appc li i{background:var(--acc);color:var(--on-acc)}.vs .appc .btn{margin-top:20px}
+@media(max-width:760px){.vs{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="no-js">
@@ -311,7 +323,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   <a class="btn pri dl-link nav-dl" href="https://github.com/Aaradhya-Mishra/jarvis/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download app</a>
 </div></nav>
-<div class="demo-bar" role="note"><b>Demo</b> This page is a preview. Every feature runs in the <b>Jarvis desktop app</b> for Windows. <a href="#download">Get the app</a></div>
+<div class="demo-bar" role="note"><b>Preview</b> This website is a demo. Jarvis itself, with every feature, is a <b>desktop app</b> for Windows. <a href="#download">Get the app</a></div>
 
 <main>
 <header class="hero band" id="top">
@@ -421,6 +433,27 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   </div>
 </div></section>
 
+<section class="band" id="app"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Website or app</span><h2>This page is a preview. Jarvis is the app.</h2><p>The website shows what Jarvis looks like with scripted examples. Everything real happens in the Jarvis app on your PC, in its own window.</p></div>
+  <div class="vs rv">
+    <div class="glass web"><h3>This website</h3><p class="sub">A look around, nothing more</p><ul>
+      <li><i>✓</i>Watch scripted example chats</li>
+      <li><i>✓</i>Spin the 3D cores</li>
+      <li class="no"><i></i>No real voice, microphone or "Hey Jarvis"</li>
+      <li class="no"><i></i>No access to your files, apps or screen</li>
+      <li class="no"><i></i>No reminders, tasks, memory or web research</li>
+    </ul></div>
+    <div class="glass appc"><h3>The Jarvis app</h3><p class="sub">Everything, running on your PC</p><ul>
+      <li><i>✓</i>Talk with push-to-talk or "Hey Jarvis", and hear it answer</li>
+      <li><i>✓</i>Researches the web with sources, writes and tidies your files</li>
+      <li><i>✓</i>Opens apps, drives a browser window, controls volume and focus</li>
+      <li><i>✓</i>Reminders, tasks, notes and a memory of what matters to you</li>
+      <li><i>✓</i><span>Screen help with <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>J</kbd>, camera and gestures</span></li>
+      <li><i>✓</i>Its own window and tray icon, starts with Windows if you like</li>
+    </ul><a class="btn pri glow dl-link" href="https://github.com/Aaradhya-Mishra/jarvis/releases/latest"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.4 4.5v7H3zM11.3 4.4 21 3v8.5h-9.7zM3 12.4h7.4v7.1L3 18.5zM11.3 12.4H21V21l-9.7-1.4z"/></svg>Download the app</a></div>
+  </div>
+</div></section>
+
 <section class="band" id="privacy"><div class="wrap">
   <div class="head rv"><span class="eyebrow">Privacy</span><h2>Runs on your PC. You stay in charge.</h2><p>There is no Jarvis account and no Jarvis server. The app runs locally and talks to the AI services you choose, with your own keys.</p></div>
   <div class="priv">
@@ -440,7 +473,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
       <tr><td>Disk and memory</td><td>About 600 MB on disk. Installing takes about 3 minutes. 8 GB RAM recommended.</td><td><span class="pill ok">Measured</span></td></tr>
       <tr><td>Internet</td><td>Needed for the AI models, web research and the 3D interface's libraries.</td><td><span class="pill ok">Required</span></td></tr>
       <tr><td>Microsoft Edge</td><td>Comes with Windows. Used by the browser agent.</td><td><span class="pill ok">Tested</span></td></tr>
-      <tr><td>Google Chrome</td><td>Optional. Best for the HUD and its natural British voice. Edge works too.</td><td><span class="pill ok">Tested</span></td></tr>
+      <tr><td>Google Chrome</td><td>Optional. Jarvis opens in its own app window, using Chrome if you have it (for its natural British voice), otherwise Edge.</td><td><span class="pill ok">Tested</span></td></tr>
       <tr><td>Microphone</td><td>Optional, for talking to Jarvis.</td><td><span class="pill ok">Tested</span></td></tr>
       <tr><td>Installer</td><td>Install, first-run setup, start, stop, in-app update and uninstall.</td><td><span class="pill part">Tested on one PC so far</span></td></tr>
     </tbody>
@@ -453,6 +486,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <details><summary>Is it really free?</summary><p>Jarvis itself is free. It thinks with free AI plans: Groq's free tier, plus optional free tiers from Google Gemini, OpenRouter and Tavily. Free plans have per-minute limits; when one is busy, Jarvis waits briefly or switches to another free model. It never switches to a paid model on its own.</p></details>
   <details><summary>Why do I need my own keys?</summary><p>So that your conversations go straight from your PC to the AI service, under your own account, with no middleman. Each key takes about a minute to create and no card is needed.</p></details>
   <details><summary>Windows says "Windows protected your PC". Is that normal?</summary><p>Yes, for new apps that aren't code-signed yet. Click "More info", then "Run anyway". Only download Jarvis from this page.</p></details>
+  <details><summary>Can I use Jarvis in my browser instead?</summary><p>No. This website is only a preview with scripted examples. Jarvis runs as a desktop app on your PC, in its own window with a tray icon, because it needs your microphone, files, apps and screen. Download it above; it's free.</p></details>
   <details><summary>Does Jarvis work offline?</summary><p>Not fully. The AI models are online services. The interface, your data and the built-in voice for the quick popup are on your PC.</p></details>
   <details><summary>How do updates work?</summary><p>From version 0.7.1 on, Jarvis checks this site for a new version when it starts and twice a day. When one is out, a small "Update available" banner appears; click Update now and Jarvis downloads it, checks it against its published checksum, installs it and restarts, keeping your keys, memory and tasks. Nothing installs without your click. If you have version 0.7.0, download the new installer from this page once; updates are automatic from 0.7.1 on.</p></details>
   <details><summary>How do I start, stop or uninstall it?</summary><p>Use the Jarvis folder in the Start menu: Jarvis, Restart Jarvis, Stop Jarvis and Uninstall Jarvis. Uninstalling asks whether to keep your data for a later reinstall.</p></details>
@@ -500,9 +534,9 @@ fetch('version.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).t
 
 
 /* Sticky download bar: shows after the hero, hides at the download section */
-{ const sd=document.getElementById('sticky-dl'), hero=document.getElementById('top'), dl=document.getElementById('download');
+addEventListener('DOMContentLoaded', () => { const sd=document.getElementById('sticky-dl'), hero=document.getElementById('top'), dl=document.getElementById('download'); if (!sd) return;
   const upd=()=>{ const past=hero.getBoundingClientRect().bottom<0; const r=dl.getBoundingClientRect(); const atDl=r.top<innerHeight*.8&&r.bottom>0; sd.classList.toggle('show',past&&!atDl); };
-  addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd(); }
+  addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd(); });
 
 /* Table labels for the stacked mobile layout */
 document.querySelectorAll('.stack td').forEach(c => { c.dataset.l = c.closest('table').rows[0].cells[c.cellIndex]?.textContent || ''; });
@@ -622,7 +656,8 @@ async function typeInto(node, text, wpm, token) {
     ['What does this error on my screen mean?', 'Python can’t find the requests package. Run pip install requests in the same environment, then try again.'],
     ['Remind me to drink water every two hours.', 'Done. I’ll remind you every two hours until 10 pm. You can change it in your reminders.']
   ];
-  let idx = 0, busy = false, holding = false, pressAt = 0, liveMsg = null, interacted = false;
+  let idx = 0, busy = false, holding = false, pressAt = 0, liveMsg = null, interacted = false, locked = false;
+  const DEMO_TURNS = 4;   // the welcome run + three of the visitor's own turns, then it points to the app
   JV.level = 0; let levelTarget = 0;
 
   const HINTS = { idle: ['Standing by', TOUCH ? 'Press and hold Talk' : 'Hold <kbd>Space</kbd> or press Talk'], listening: ['Listening', 'Release to send'], thinking: ['Thinking', 'Working on it'], speaking: ['Speaking', 'Press Talk to interrupt'] };
@@ -642,8 +677,18 @@ async function typeInto(node, text, wpm, token) {
     requestAnimationFrame(wave);
   })(0);
 
+  function lock() {
+    locked = true; holding = false; talk.classList.remove('down'); talk.classList.add('locked'); setState('idle'); label.textContent = 'Get the app';
+    talk.querySelector('small').textContent = 'Full Jarvis is on your PC';
+    talk.setAttribute('aria-label', 'Go to the Jarvis app download');
+    title.textContent = 'Preview finished'; hint.textContent = 'Get the app for the real thing';
+    add(el('div', 'msg bot lock', 'That’s the preview. The real Jarvis listens to your voice, works with your files, apps and screen, and remembers what matters. It runs in the free desktop app.<br><a href="#download">Download Jarvis for Windows</a>'));
+  }
+  function toDownload() { document.getElementById('download').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' }); }
   function down() {
     interacted = true;
+    if (locked) { toDownload(); return; }
+    if (idx >= DEMO_TURNS) { speakToken.dead = true; lock(); return; }
     if (busy) { if (hud.dataset.state === 'speaking') speakToken.dead = true; else return; }
     if (holding) return;
     holding = true; pressAt = performance.now(); talk.classList.add('down'); setState('listening');
@@ -651,7 +696,7 @@ async function typeInto(node, text, wpm, token) {
   }
   let speakToken = {};
   async function up() {
-    if (!holding) return; holding = false; talk.classList.remove('down');
+    if (locked || !holding) return; holding = false; talk.classList.remove('down');
     if (performance.now() - pressAt < 350) await sleep(350);
     busy = true;
     const [q, a] = SCRIPT[idx++ % SCRIPT.length];
@@ -663,7 +708,9 @@ async function typeInto(node, text, wpm, token) {
     await typeInto(think, a, 70, speakToken);
     if (speakToken.dead) { think.querySelector('.cursor')?.remove(); }
     else await sleep(500);
-    busy = false; if (!holding) setState('idle');
+    busy = false; if (locked) return;
+    if (!holding) setState('idle');
+    if (idx >= DEMO_TURNS && !holding && !locked) lock();
   }
   talk.addEventListener('pointerdown', e => { e.preventDefault(); talk.setPointerCapture?.(e.pointerId); down(); });
   talk.addEventListener('pointerup', up); talk.addEventListener('pointercancel', up);
